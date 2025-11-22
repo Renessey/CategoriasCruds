@@ -12,8 +12,8 @@ Projeto avaliativo com foco em Backend utilizando Laravel, Docker e MySQL, imple
 1. Clonar este repositório:
 
 ```
-git clone https://github.com/MarlonMachado96/CRUD-de-Categorias-com-Laravel-Docker-e-MySQL.git
-cd CRUD-de-Categorias-com-Laravel-Docker-e-MySQL
+git clone https://github.com/Renessey/CategoriasCruds
+cd CategoriasCruds
 ```
 
 2. Subir os serviços com Docker:
