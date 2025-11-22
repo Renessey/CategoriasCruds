@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Criar Categoria</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 2rem; }
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #333 ; color: #fff; }
         form { max-width: 600px; }
         label { display:block; margin-top: 1rem; }
         input[type=text], textarea { width: 100%; padding: 0.5rem; }

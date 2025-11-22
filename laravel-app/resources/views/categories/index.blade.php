@@ -6,130 +6,152 @@
     <title>Categorias</title>
 
     <style>
-        /* ======= Cores e Fonte ======= */
+        /* ======= RESET ======= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ======= Cores ======= */
         :root {
-            --primary: #3a57e8;
-            --primary-dark: #2f46ba;
-            --danger: #e74c3c;
-            --danger-dark: #c0392b;
+            --bg: #2b2b2b;
+            --card-bg: #ffffff;
+            --primary: #4c6ef5;
+            --primary-hover: #3b5bdb;
             --warning: #f1c40f;
-            --warning-dark: #d4ac0d;
-            --bg: #f3f4f8;
-            --text: #333;
-            --radius: 8px;
+            --danger: #e03131;
+            --danger-hover: #c92a2a;
+            --text: #2a2d3e;
+            --radius: 10px;
         }
 
         body {
             font-family: "Inter", Arial, sans-serif;
             background: var(--bg);
-            margin: 0;
-            padding: 2rem;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 3rem;
             color: var(--text);
         }
 
-        h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #1d1f27;
-            margin-bottom: 1.5rem;
+        /* ======= CARD ÚNICO ======= */
+        .main-card {
+            background: var(--card-bg);
+            width: 750px;
+            max-width: 95%;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+            animation: fadeIn .5s ease;
         }
 
-        /* ======= Alert ======= */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.4rem;
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        /* ======= Status ======= */
         .status {
             background: #d8f8e3;
-            border-left: 5px solid #2ecc71;
-            padding: 1rem;
+            border-left: 6px solid #2ecc71;
+            padding: .8rem 1rem;
             border-radius: var(--radius);
-            margin-bottom: 1.5rem;
-            font-weight: 500;
-            color: #1e8a4b;
-            animation: fadeIn .3s ease;
-        }
-
-        @keyframes fadeIn {
-            from {opacity: 0; transform: translateY(-5px);}
-            to {opacity: 1; transform: translateY(0);}
+            margin-bottom: 1.2rem;
+            color: #1d8a4b;
+            font-weight: 600;
+            animation: fadeIn .4s ease;
         }
 
         /* ======= Botões ======= */
         .button {
-            display: inline-block;
-            padding: 0.6rem 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1rem;
             border-radius: var(--radius);
-            font-size: 0.95rem;
+            font-size: 0.90rem;
             font-weight: 600;
+            color: #fff;
+            border: none;
             cursor: pointer;
             text-decoration: none;
-            color: white;
-            transition: 0.2s;
-            border: none;
+            transition: 0.3s;
         }
 
         .button-primary {
             background: var(--primary);
         }
         .button-primary:hover {
-            background: var(--primary-dark);
+            background: var(--primary-hover);
         }
 
         .button-edit {
             background: var(--warning);
             color: #4d3d00;
         }
-        .button-edit:hover {
-            background: var(--warning-dark);
-        }
 
         .button-delete {
             background: var(--danger);
         }
         .button-delete:hover {
-            background: var(--danger-dark);
+            background: var(--danger-hover);
         }
 
-        /* ======= Card da Tabela ======= */
-        .card {
-            background: white;
-            padding: 1rem;
-            border-radius: var(--radius);
-            box-shadow: 0px 4px 12px rgba(0,0,0,0.08);
-            animation: fadeIn .4s ease;
-        }
-
-        /* ======= Tabela ======= */
+        /* ======= TABELA ======= */
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 1rem;
+            margin-top: 0.5rem;
         }
 
-        th {
-            background: #eef1fa;
-            padding: 12px;
+        thead th {
             text-align: left;
-            font-weight: 600;
-            color: #2f3a5b;
-            border-bottom: 2px solid #dde2f1;
+            padding: 12px 8px;
+            color: #4a4f63;
+            font-weight: 700;
+            border-bottom: 3px solid #eef0f6;
+            background: #f7f8fc;
         }
 
-        td {
-            padding: 12px;
-            color: #444;
-            border-bottom: 1px solid #eee;
+        tbody td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #ececf3;
+            color: #555;
+            font-size: 0.92rem;
         }
 
-        tr:hover td {
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
             background: #f5f7ff;
+            transform: scale(1.001);
         }
 
         .actions {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.4rem;
         }
 
         .pagination {
-            margin-top: 1.2rem;
+            margin-top: 1.1rem;
             text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(5px);}
+            to {opacity: 1; transform: translateY(0);}
         }
     </style>
 
@@ -137,15 +159,20 @@
 
 <body>
 
-    <h1>📁 Categorias</h1>
+    <div class="main-card">
 
-    @if (session('status'))
-        <div class="status">{{ session('status') }}</div>
-    @endif
+        <div class="header">
+            <h1>📁 Categorias</h1>
 
-    <a class="button button-primary" href="{{ route('categories.create') }}">+ Nova Categoria</a>
+            <a class="button button-primary" href="{{ route('categories.create') }}">
+                ➕ Nova Categoria
+            </a>
+        </div>
 
-    <div class="card">
+        @if (session('status'))
+            <div class="status">{{ session('status') }}</div>
+        @endif
+
         <table>
             <thead>
                 <tr>
@@ -166,30 +193,39 @@
                         <td>{{ $category->created_at?->format('d/m/Y H:i') }}</td>
 
                         <td class="actions">
-                            <a class="button button-edit" href="{{ route('categories.edit', $category) }}">Editar</a>
+                            <a class="button button-edit" href="{{ route('categories.edit', $category) }}">
+                                ✏️ Editar
+                            </a>
 
                             <form action="{{ route('categories.destroy', $category) }}" 
                                   method="POST"
                                   onsubmit="return confirm('Excluir esta categoria?');">
+
                                 @csrf
                                 @method('DELETE')
-                                <button class="button button-delete" type="submit">Excluir</button>
+
+                                <button class="button button-delete" type="submit">
+                                    🗑️ Excluir
+                                </button>
                             </form>
                         </td>
                     </tr>
 
                 @empty
                     <tr>
-                        <td colspan="5" style="text-align:center; padding: 1rem;">
+                        <td colspan="5" style="text-align:center; padding: 1.2rem;">
                             Nenhuma categoria cadastrada.
                         </td>
                     </tr>
                 @endforelse
             </tbody>
         </table>
-    </div>
 
-    <div class="pagination">{{ $categories->links() }}</div>
+        <div class="pagination">
+            {{ $categories->links() }}
+        </div>
+
+    </div>
 
 </body>
 </html>
